@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Scrypted runtime (logs, pid, snapshots de prueba)
+scrypted.log
+scrypted.pid
+snapshot-test.jpg
+
+# Logs varios
+*.log
+
+# Editor/IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Video sample (too large for GitHub, >100MB)
+video_h264.mp4
+*.mp4

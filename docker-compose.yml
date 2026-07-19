@@ -1,0 +1,23 @@
+services:
+  mediamtx:
+    image: bluenviron/mediamtx:latest
+    container_name: mediamtx
+    restart: unless-stopped
+    ports:
+      - "8554:8554"   # RTSP
+      - "1935:1935"   # RTMP
+      - "8888:8888"   # HLS
+    # Sin config montado: mediamtx usa sus defaults internos
+    # (RTSP en :8554, permite publishers en cualquier path, sin auth).
+
+  ffmpeg:
+    image: jrottenberg/ffmpeg:7-alpine
+    container_name: ffmpeg
+    restart: unless-stopped
+    command: >
+      -re -stream_loop -1 -i /video.mp4
+      -c copy -f rtsp rtsp://mediamtx:8554/fakecam
+    volumes:
+      - ./video_h264.mp4:/video.mp4:ro
+    depends_on:
+      - mediamtx
