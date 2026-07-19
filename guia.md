@@ -44,12 +44,18 @@ ffmpeg -hide_banner -encoders 2>/dev/null | grep -iE 'opus|aac'
 mkdir -p ~/Code/fakecam && cd ~/Code/fakecam
 ```
 
-Coloca tu video:
+Coloca `video_h264.mp4` en la raíz del proyecto. Si lo vas a tomar del release de GitHub:
 
 ```bash
-# tu archivo
-video_h264.mp4
+# con gh CLI
+gh release download v0.1 --repo dinoesau/poc-apple-homekit-over-scrypted --pattern video_h264.mp4
+
+# o con curl
+curl -L -o video_h264.mp4 \
+  https://github.com/dinoesau/poc-apple-homekit-over-scrypted/releases/download/v0.1/video_h264.mp4
 ```
+
+El video debe ser H264 720p30 + AAC. Si tienes tu propio archivo, simplemente cópialo aquí como `video_h264.mp4`.
 
 ## 2. Levantar mediamtx + ffmpeg en Docker
 
