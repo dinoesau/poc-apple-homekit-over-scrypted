@@ -48,14 +48,14 @@ The HomeKit camera emulation works end to end: the iPhone Home app shows the loo
 ```mermaid
 flowchart LR
     subgraph Docker[Docker Desktop]
-        F[ffmpeg loop<br/>video_h264.mp4] -->|H264 720p30 + AAC| M[mediamtx<br/>RTSP server]
+        F["ffmpeg loop<br/>video_h264.mp4"] -->|"H264 720p30 + AAC"| M["mediamtx<br/>RTSP server"]
     end
     subgraph MacNative[macOS native]
-        S[Scrypted server<br/>https://localhost:10443] -->|rtsp://localhost:8554/fakecam| M
-        S -->|@scrypted/rtsp camera 'FakeCam'| HKP[@scrypted/homekit<br/>bridge plugin]
+        S["Scrypted server<br/>https://localhost:10443"] -->|"rtsp://localhost:8554/fakecam"| M
+        S -->|"@scrypted/rtsp camera 'FakeCam'"| HKP["@scrypted/homekit<br/>bridge plugin"]
     end
-    HKP -->|mDNS _hap._tcp 'Scrypted E967'<br/>SRTP video + OPUS audio over UDP| IP[iPhone Home app]
-    S -.->|admin token| CLI[scrypted CLI /<br/>@scrypted/client RPC]
+    HKP -->|"mDNS _hap._tcp 'Scrypted E967'<br/>SRTP video + OPUS audio over UDP"| IP["iPhone Home app"]
+    S -.->|"admin token"| CLI["scrypted CLI /<br/>@scrypted/client RPC"]
 ```
 
 Components:
